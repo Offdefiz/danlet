@@ -12,6 +12,14 @@ export type ReleaseNote = {
 };
 export const releaseNotes: readonly ReleaseNote[] = [
   {
+    version: '2.8.8', date: '2026-12-23', title: 'Senha sem depender do e-mail',
+    kind: 'Melhorias',
+    highlights: [
+      'Em Minha conta > E-mail e senha, agora dá para definir ou alterar a própria senha com a conta já conectada, sem esperar link por e-mail.',
+      'O link de redefinição por e-mail continua disponível para quem estiver desconectado.',
+    ],
+  },
+  {
     version: '2.8.7', date: '2026-10-25', title: 'Publicação visível, escolha liberada',
     kind: 'Correções',
     highlights: [
