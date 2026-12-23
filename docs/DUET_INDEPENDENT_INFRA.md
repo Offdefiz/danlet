@@ -19,7 +19,7 @@ Em **Render → danlet → Environment**, confira as variáveis, sem compartilha
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Login e backend no servidor |
 | `SUPABASE_SERVICE_ROLE_KEY` | Administrador restrito aos handlers server-side, nunca como variável VITE_ |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Configuração pública compilada no frontend (já existe no código) |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Configuração pública compilada no frontend (configurar no Render; não há .env no repositório) |
 | `PUBLIC_APP_URL` | Opcional; por padrão usa `RENDER_EXTERNAL_URL` |
 | `FIRECRAWL_API_KEY` | Opcional: busca automática de inspirações e metadados |
 | `FIREBASE_SERVICE_ACCOUNT_FILE` | Caminho do secret file no Render: `/etc/secrets/firebase-service-account.json` |
@@ -63,7 +63,7 @@ O Render Web Free hiberna quando inativo e pode demorar para acordar; isso atrap
 
 Após cada merge, confirme GitHub CI (testes, lint, TypeScript, build), Render deploy `live`, GET do endereço público, autenticação com conta de teste, inserção/edição/remoção de dados de teste, presença/chat e push com duas inscrições reais. Proteger dados pessoais. Em falha, não afirmar conclusão de um teste não realizado.
 
-**Segurança**: `.env` do repositório contém configurações públicas (URLs e chaves publicáveis) e não deve receber nenhuma chave privada. Adicionar `.env.local` ao `.gitignore`; os segredos ficam no Render/GitHub Secrets.
+**Segurança**: não há `.env` no repositório — o `.gitignore` bloqueia `.env` e `.env.*` (exceto o modelo `.env.example`, só com nomes). As variáveis públicas `VITE_*` e os segredos do servidor vivem no Environment do Render; segredos nunca vão para o GitHub nem para variáveis `VITE_*`.
 
 ## Dream Match — busca de locais e custos (22/10/2026)
 
